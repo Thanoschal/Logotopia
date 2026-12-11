@@ -88,7 +88,19 @@ a:hover { color: var(--coral-dark); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Κεφαλίδα & μενού ---------- */
-.site-header { position: relative; }
+.site-header {
+  position: sticky; top: 0; z-index: 40; view-transition-name: site-header;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.site-header .container { transition: padding 0.3s ease; }
+.site-header.is-scrolled {
+  background: rgba(255, 247, 236, 0.82);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 rgba(43, 42, 51, 0.08), 0 8px 24px rgba(43, 42, 51, 0.06);
+}
+.site-header.is-scrolled .container { padding-top: 10px; padding-bottom: 10px; }
+section[id], .faq-group { scroll-margin-top: 96px; }
 .site-header .container {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-top: 20px; padding-bottom: 20px;
@@ -383,3 +395,37 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
 .simple-page { min-height: 60vh; display: flex; align-items: center; }
 .simple-page .container { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-top: 64px; padding-bottom: 88px; }
 .simple-page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+
+/* ---------- Εφέ ---------- */
+
+/* Κάρτες, κουμπιά και βελάκια που αντιδρούν στο ποντίκι */
+.btn { transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.btn:active { transform: scale(0.98); }
+.arrow { display: inline-block; transition: transform 0.2s ease; }
+a:hover .arrow, .card:hover .arrow { transform: translateX(4px); }
+.card, .member, .qa, .faq-item { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(43, 42, 51, 0.12); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(43, 42, 51, 0.10); }
+  .member:hover, .qa:hover, .faq-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(43, 42, 51, 0.07); }
+}
+
+/* Απαλή εμφάνιση με το scroll (την κλάση reveal τη βάζει το main.js) */
+.js .reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Ομαλή μετάβαση από σελίδα σε σελίδα (browsers που το υποστηρίζουν) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+}
+
+/* Όποιος έχει ζητήσει λιγότερη κίνηση στη συσκευή του δεν βλέπει τα εφέ */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .card, .member, .qa, .faq-item, .arrow, .site-header, .site-header .container { transition: none; }
+  .btn:hover, .card:hover, .member:hover, .qa:hover, .faq-item:hover, a:hover .arrow, .card:hover .arrow { transform: none; }
+}
