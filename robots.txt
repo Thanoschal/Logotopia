@@ -1,0 +1,9 @@
+# Όταν μπει το κανονικό domain, άλλαξε τη διεύθυνση στη γραμμή Sitemap.
+User-agent: *
+Allow: /
+
+# Επιτρέπει στο ChatGPT να βρίσκει το site στις αναζητήσεις του.
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://logotopia.gr/sitemap.xml

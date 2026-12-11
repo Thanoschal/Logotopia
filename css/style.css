@@ -1,0 +1,355 @@
+/* Λογοτόπια – κοινό στυλ για όλες τις σελίδες */
+
+:root {
+  --cream: #FFF7EC;
+  --ink: #2B2A33;
+  --muted: #4A4853;
+  --line: #E4DCCF;
+  --field: #FFFBF5;
+
+  --coral: #C24E33;
+  --coral-dark: #8E2F1B;
+  --coral-link: #B8432A;
+  --coral-tint: #FDEBE4;
+  --coral-mid: #F6C9BB;
+
+  --teal: #23706C;
+  --teal-dark: #1B5552;
+  --teal-tint: #E6F2F0;
+  --teal-mid: #BFE0DC;
+  --teal-bright: #2F8F8A;
+
+  --sun: #F6C453;
+  --sun-dark: #6B4A00;
+  --sun-icon: #8A6200;
+  --sun-tint: #FDF3D8;
+  --sun-mid: #F5DE9E;
+  --badge: #FCE3A6;
+
+  --footer: #2B2A33;
+  --footer-text: #F2EDE4;
+
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Comfortaa', 'Manrope', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; margin: 0; line-height: 1.2; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: var(--coral-link); }
+a:hover { color: var(--coral-dark); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 50;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; text-decoration: none;
+}
+.skip-link:focus { top: 16px; color: #fff; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.container--narrow { max-width: 860px; }
+.section { padding: 88px 0; }
+.section--white { background: #fff; }
+.muted { color: var(--muted); }
+
+@media (max-width: 700px) {
+  .container { padding: 0 20px; }
+  .section { padding: 56px 0; }
+}
+
+/* ---------- Κουμπιά ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 14px 26px; border-radius: 999px;
+  font: inherit; font-weight: 700; font-size: 17px; text-decoration: none;
+  border: 2px solid transparent; cursor: pointer;
+}
+.btn--primary { background: var(--coral); color: #fff; }
+.btn--primary:hover { background: var(--coral-dark); color: #fff; }
+.btn--outline { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn--outline:hover { color: var(--ink); background: var(--cream); }
+.btn--light { background: #fff; color: var(--coral-dark); }
+.btn--light:hover { background: var(--coral-tint); color: var(--coral-dark); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Κεφαλίδα & μενού ---------- */
+.site-header { position: relative; }
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 20px; padding-bottom: 20px;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink);
+  font-family: var(--font-head); font-weight: 700; font-size: 26px;
+}
+.logo:hover { color: var(--ink); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-weight: 600; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { color: var(--coral-link); }
+.site-nav a[aria-current="page"] {
+  color: var(--coral-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.site-nav .btn { min-height: 44px; padding: 10px 22px; font-size: 16px; color: #fff; }
+.site-nav .btn:hover { color: #fff; }
+
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .js .nav-toggle { display: inline-flex; }
+  .js .site-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--cream); padding: 4px 20px 24px;
+    box-shadow: 0 18px 30px rgba(43, 42, 51, 0.12);
+  }
+  .js .site-nav.is-open { display: flex; }
+  .js .site-nav a:not(.btn) { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .js .site-nav .btn { margin-top: 16px; }
+}
+@media (max-width: 480px) { .logo { font-size: 22px; } }
+
+/* ---------- Hero ---------- */
+.hero .container {
+  display: flex; flex-wrap: wrap; gap: 48px; align-items: center;
+  padding-top: 48px; padding-bottom: 80px;
+}
+.hero__text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.hero h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem); line-height: 1.15; }
+.hero--page h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); }
+.lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color: var(--muted); max-width: 560px; }
+.hero__visual { flex: 1 1 400px; min-width: 0; position: relative; height: clamp(300px, 38vw, 440px); }
+.hero__blob { position: absolute; top: 10px; right: 0; bottom: 30px; left: 12%; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; }
+.hero__photo { position: absolute; top: 40px; right: 30px; bottom: 60px; left: 22%; border-radius: 40px; }
+.hero__dot { position: absolute; top: 0; left: 24px; width: 64px; height: 64px; border-radius: 50%; }
+.hero__dot--bottom { top: auto; bottom: 8px; left: 16px; width: 72px; height: 72px; }
+.hero__chip {
+  position: absolute; left: 0; bottom: 0; display: flex; gap: 12px; align-items: center;
+  background: #fff; border-radius: 24px; padding: 14px 18px; font-weight: 700; font-size: 15px;
+  box-shadow: 0 10px 30px rgba(43, 42, 51, 0.12);
+}
+@media (max-width: 700px) {
+  .hero .container { padding-top: 24px; padding-bottom: 56px; gap: 32px; }
+  .hero__photo { right: 16px; left: 14%; }
+}
+
+.badge {
+  align-self: flex-start; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px;
+  background: var(--badge); color: var(--sun-dark);
+}
+.badge--coral { background: var(--coral-tint); color: var(--coral-dark); }
+.badge--teal { background: var(--teal-tint); color: var(--teal-dark); }
+.badge--sun { background: var(--sun-tint); color: var(--sun-dark); }
+
+/* Θέσεις για φωτογραφίες: αντικατάστησέ τες με <img class="photo" ...> */
+.photo-placeholder {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; font-weight: 700;
+}
+.photo { width: 100%; height: 100%; object-fit: cover; }
+.tint-coral { background: var(--coral-tint); color: var(--coral-dark); }
+.tint-teal { background: var(--teal-tint); color: var(--teal-dark); }
+.tint-sun { background: var(--sun-tint); color: var(--sun-dark); }
+.bg-coral-mid { background: var(--coral-mid); }
+.bg-teal-mid { background: var(--teal-mid); }
+.bg-sun-mid { background: var(--sun-mid); }
+.bg-teal-bright { background: var(--teal-bright); }
+.bg-sun { background: var(--sun); }
+
+/* ---------- Επικεφαλίδες ενοτήτων ---------- */
+.section-head { display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin-bottom: 40px; }
+.section-head p { font-size: 18px; color: var(--muted); }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+
+/* ---------- Κάρτες ---------- */
+.grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.card { border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.card h3 { font-size: 26px; }
+.card p { color: var(--muted); }
+.card--sm { border-radius: 28px; padding: 28px; gap: 10px; }
+.card--sm h3 { font-size: 22px; line-height: 1.3; }
+.card__icon {
+  width: 64px; height: 64px; border-radius: 20px; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.card__dot { width: 14px; height: 14px; border-radius: 50%; }
+.card__link { margin-top: auto; padding-top: 4px; font-weight: 700; text-decoration: none; }
+.card--coral { background: var(--coral-tint); }
+.card--coral .card__link { color: var(--coral-dark); }
+.card--coral .card__dot { background: var(--coral); }
+.card--teal { background: var(--teal-tint); }
+.card--teal .card__link { color: var(--teal-dark); }
+.card--teal .card__dot { background: var(--teal); }
+.card--sun { background: var(--sun-tint); }
+.card--sun .card__link { color: var(--sun-dark); }
+.card--sun .card__dot { background: var(--sun-icon); }
+@media (max-width: 600px) {
+  .card { padding: 24px; border-radius: 24px; }
+  .card h3 { font-size: 22px; }
+}
+
+/* ---------- Βήματα ---------- */
+.steps {
+  display: grid; gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.step { display: flex; flex-direction: column; gap: 12px; }
+.step h3 { font-size: 22px; }
+.step p { color: var(--muted); }
+.step__num {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 24px; color: #fff;
+}
+.step__num--1 { background: var(--coral); }
+.step__num--2 { background: var(--teal); }
+.step__num--3 { background: var(--sun); color: var(--ink); }
+
+.callout {
+  margin-top: 48px; background: var(--teal); color: #fff; border-radius: 40px; padding: 40px;
+  display: flex; flex-wrap: wrap; gap: 32px; align-items: center;
+}
+.callout__text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.callout__text h3 { font-size: 28px; line-height: 1.3; }
+.callout__text p { color: var(--teal-tint); }
+.callout ul {
+  flex: 2 1 480px; min-width: 0; margin: 0; padding-left: 22px;
+  display: grid; gap: 12px 32px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+@media (max-width: 600px) { .callout { padding: 28px; border-radius: 28px; } }
+
+/* ---------- Δύο στήλες ---------- */
+.split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.split > * { flex: 1 1 400px; min-width: 0; }
+.split--top { align-items: flex-start; }
+.split__side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+.split__main { flex: 2 1 560px; display: flex; flex-direction: column; gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Ομάδα ---------- */
+.team-photo { aspect-ratio: 4 / 3; border-radius: 40px; }
+.team-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.member { display: flex; gap: 16px; align-items: center; border-radius: 24px; padding: 14px 18px; }
+.member__photo {
+  flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.member__name { display: block; font-weight: 700; font-size: 18px; }
+.member__role { display: block; font-size: 15px; color: var(--muted); }
+.member__photo img, .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+.team-photo { overflow: hidden; }
+.member--coral { background: var(--coral-tint); }
+.member--coral .member__photo { background: var(--coral-mid); color: var(--coral-dark); }
+.member--teal { background: var(--teal-tint); }
+.member--teal .member__photo { background: var(--teal-mid); color: var(--teal-dark); }
+.member--sun { background: var(--sun-tint); }
+.member--sun .member__photo { background: var(--sun-mid); color: var(--sun-dark); }
+
+.contact-wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.todo { background: var(--badge); color: var(--sun-dark); font-weight: 700; padding: 0 6px; border-radius: 6px; }
+
+/* ---------- Ερωτήσεις ---------- */
+.qa { background: var(--cream); border-radius: 24px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+.qa h3 { font-size: 20px; line-height: 1.35; }
+.qa p { color: var(--muted); line-height: 1.65; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px;
+  background: #fff; color: var(--ink); border: 2px solid var(--line); font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.chip:hover { border-color: var(--coral); color: var(--ink); }
+
+.faq-group { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 24px; }
+.faq-group + .faq-group { margin-top: 56px; }
+.faq-group h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); display: flex; align-items: center; gap: 12px; }
+.faq-group h2::before { content: ""; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--dot, var(--coral)); }
+
+.faq-item { background: #fff; border-radius: 24px; }
+.faq-item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 28px; font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.35;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--coral-tint); color: var(--coral-dark); font-family: var(--font-body); font-size: 22px; font-weight: 700;
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 28px 24px; color: var(--muted); line-height: 1.65; }
+@media (max-width: 600px) {
+  .faq-item summary { padding: 18px 20px; font-size: 17px; }
+  .faq-item p { padding: 0 20px 20px; }
+}
+
+/* ---------- Επικοινωνία ---------- */
+.contact-info { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.info-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+.info-list li { display: flex; gap: 12px; align-items: center; }
+.info-list svg { flex: 0 0 24px; }
+.info-list a { color: var(--ink); }
+.map-placeholder { width: 100%; aspect-ratio: 16 / 9; border-radius: 32px; }
+
+.contact-form {
+  flex: 1 1 420px; min-width: 0; background: #fff; border-radius: 40px; padding: 40px;
+  display: flex; flex-direction: column; gap: 20px; box-shadow: 0 16px 40px rgba(43, 42, 51, 0.08);
+}
+.contact-form h3 { font-size: 26px; }
+.field { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px; }
+.field input, .field textarea {
+  font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border-radius: 16px;
+  border: 2px solid var(--line); background: var(--field); color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--coral); }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--coral); flex: 0 0 20px; }
+.hidden-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 600px) { .contact-form { padding: 24px; border-radius: 28px; } }
+
+/* ---------- Πρόσκληση για ραντεβού ---------- */
+.cta {
+  background: var(--coral); color: #fff; border-radius: 40px; padding: 48px;
+  display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+}
+.cta__text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.cta h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.25; }
+.cta p { font-size: 17px; }
+.cta a:not(.btn) { color: #fff; }
+@media (max-width: 600px) { .cta { padding: 28px; border-radius: 28px; } }
+
+/* ---------- Υποσέλιδο ---------- */
+.site-footer { background: var(--footer); color: var(--footer-text); padding: 48px 0; font-size: 15px; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; }
+.footer-brand { display: flex; flex-direction: column; gap: 6px; }
+.footer-brand strong { font-family: var(--font-head); font-size: 20px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-nav a { color: var(--footer-text); text-decoration: none; }
+.footer-nav a:hover { color: #fff; text-decoration: underline; }
+
+/* ---------- Μικρές σελίδες (ευχαριστούμε, 404) ---------- */
+.simple-page { min-height: 60vh; display: flex; align-items: center; }
+.simple-page .container { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-top: 64px; padding-bottom: 88px; }
+.simple-page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }

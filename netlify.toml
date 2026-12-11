@@ -1,0 +1,12 @@
+# Ρυθμίσεις για το Netlify.
+# Το site είναι έτοιμα αρχεία HTML, οπότε δεν χρειάζεται build:
+# το Netlify δημοσιεύει τον φάκελο όπως είναι.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

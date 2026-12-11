@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Όταν μπει το κανονικό domain, άλλαξε το https://logotopia.gr σε όλες τις γραμμές. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://logotopia.gr/</loc></url>
+  <url><loc>https://logotopia.gr/logotherapeia.html</loc></url>
+  <url><loc>https://logotopia.gr/ergotherapeia.html</loc></url>
+  <url><loc>https://logotopia.gr/psychologiki-ypostirixi.html</loc></url>
+  <url><loc>https://logotopia.gr/syxnes-erotiseis.html</loc></url>
+</urlset>
